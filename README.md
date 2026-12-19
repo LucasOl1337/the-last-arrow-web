@@ -1,6 +1,6 @@
 # The Last Arrow
 
-Jogue em **https://arrow.symbiose.si**. Three.js + TypeScript, sem Unity.
+A versão em **https://arrow.symbiose.si** passou para o [projeto Godot](https://github.com/LucasOl1337/The-Last-Arrow). Este repositório preserva a edição anterior em Three.js e TypeScript. As instruções abaixo valem para rodar essa edição localmente.
 
 ## Jogar
 
@@ -16,7 +16,7 @@ Jogue em **https://arrow.symbiose.si**. Three.js + TypeScript, sem Unity.
 
 Node24+ (servidor usa TypeScript nativo), `npm ci`, `npm run dev`. Servidor: `node server/index.ts`; porta8890 local. Build público: `TLA_BASE=/ npm run build`.
 
-`bash deploy/publish.sh` compila no PC e publica uma release na Hostinger (`ssh sennin-kvm`), sem GitHub Actions. Verifica se há salas antes de iniciar; não publicar durante partida. HTTPS/nginx e serviço dedicado `the-last-arrow.service`. Health: `/health`; revisão: `/version.json`. Releases anteriores em `/opt/the-last-arrow/releases`; `current` aponta a vigente. **Publicação é explícita**, push sozinho não faz deploy.
+Use o [script de publicação do Godot](https://github.com/LucasOl1337/The-Last-Arrow/blob/main/tools/deploy-web-symbiose.sh) para atualizar o domínio. A publicação deste projeto agora para antes de alterar o site se detectar o serviço ou a instalação Godot. As capturas em `scripts/proof-*.mjs` que acessam o endereço público documentam a versão anterior. Para repeti-las, aponte o navegador e o WebSocket para a instância local da edição em Three.js.
 
 Teste focado da rede: `node --test tests/online.test.ts`. Câmera: `node --test tests/camera-frame.test.ts`. Storybook: `npm run storybook`. Provas visuais exigem bancada e fila, nunca navegador pessoal.
 

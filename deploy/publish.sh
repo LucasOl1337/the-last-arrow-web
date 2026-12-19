@@ -2,6 +2,11 @@
 # Build locally; publish an immutable release on Lucas's Hostinger. No GitHub Actions.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# The domain is now served by the Godot project. Fail closed on SSH errors.
+ssh sennin-kvm 'if test -e /opt/the-last-arrow-godot/current || systemctl is-active --quiet the-last-arrow-godot; then
+    echo "O domínio usa a versão Godot. Publique por The-Last-Arrow/tools/deploy-web-symbiose.sh." >&2
+    exit 2
+fi'
 # Do not interrupt someone else's active match. Initial install has no API yet.
 rooms=$(ssh sennin-kvm "if systemctl is-active --quiet the-last-arrow; then curl -fsS http://127.0.0.1:8890/health; else printf '{\"rooms\":0}'; fi" | node -e "let s='';for await(const b of process.stdin)s+=b;const n=JSON.parse(s).rooms;if(!Number.isInteger(n))process.exit(1);console.log(n)")
 if [ "$rooms" != 0 ]; then echo "Há $rooms sala(s) ativa(s); publicação adiada sem derrubar jogadores." >&2; exit 2; fi
